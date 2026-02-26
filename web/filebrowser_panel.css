@@ -1,0 +1,461 @@
+/* ComfyUI-Filebrowser panel */
+#cui_filebrowser_toggle_btn {
+  position: fixed;
+  top: 270px;
+  right: 10px;
+  z-index: 999999;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(30, 30, 30, 0.85);
+  color: #fff;
+  font: 12px/1.2 sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Toggle button when panel is open */
+#cui_filebrowser_toggle_btn.open {
+  background: rgba(180, 40, 40, 0.95) !important;
+  border-color: rgba(255, 90, 90, 0.6) !important;
+  box-shadow: 0 0 0 1px rgba(255, 90, 90, 0.35),
+    0 6px 16px rgba(180, 40, 40, 0.45);
+}
+
+
+/* Floating window */
+#cui_filebrowser_panel {
+  position: fixed;
+  top: 100px;
+  right: 18px;
+  width: 1000px;
+  height: 70vh;
+  z-index: 999998;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 20, 20, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+
+  /* KEY: hidden by default */
+  display: none;
+
+  /* KEY: layout for header/body/footer when open */
+  flex-direction: column;
+}
+
+
+#cui_filebrowser_panel.open {
+  display: block;
+}
+
+/* Header is the drag handle */
+#cui_filebrowser_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: move;
+  user-select: none;
+}
+
+#cui_filebrowser_title {
+  color: #fff;
+  font: 600 13px/1.2 sans-serif;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+#cui_filebrowser_controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cui_fb_btn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(40, 40, 40, 0.9);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font: 12px/1.2 sans-serif;
+}
+
+.cui_fb_btn:hover {
+  background: rgba(55, 55, 55, 0.95);
+}
+
+#cui_filebrowser_body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+#cui_filebrowser_panel {
+  display: flex;
+  flex-direction: column;
+}
+
+
+#cui_filebrowser_pathbar {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cui_fb_chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(35, 35, 35, 0.9);
+  color: #fff;
+  font: 12px/1.2 sans-serif;
+  cursor: pointer;
+  user-select: none;
+  max-width: 100%;
+}
+
+.cui_fb_chip:hover {
+  background: rgba(55, 55, 55, 0.95);
+}
+
+#cui_filebrowser_list {
+  padding: 8px;
+  overflow: auto;
+  flex: 1;
+}
+
+/* Row with checkbox + name + actions */
+.cui_fb_row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border-radius: 10px;
+  color: #fff;
+  font: 12px/1.2 sans-serif;
+}
+
+.cui_fb_row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cui_fb_row.selected {
+  background: rgba(120, 180, 255, 0.10);
+  outline: 1px solid rgba(120, 180, 255, 0.18);
+}
+
+.cui_fb_check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cui_fb_check input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.cui_fb_name {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.cui_fb_icon {
+  opacity: 0.9;
+  width: 16px;
+  text-align: center;
+}
+
+.cui_fb_thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.cui_fb_text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cui_fb_actions {
+  display: flex;
+  gap: 6px;
+}
+
+.cui_fb_smallbtn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(40, 40, 40, 0.9);
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: 11px/1.2 sans-serif;
+}
+
+.cui_fb_smallbtn:hover {
+  background: rgba(60, 60, 60, 0.95);
+}
+
+#cui_filebrowser_footer {
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+#cui_filebrowser_status {
+  color: rgba(255, 255, 255, 0.75);
+  font: 11px/1.2 sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+
+#cui_filebrowser_footer_left {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#cui_filebrowser_footer_right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Draggable file rows */
+.cui_fb_row[draggable="true"] {
+  cursor: grab;
+}
+
+.cui_fb_row[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* Preview modal overlay */
+#cui_fb_preview_overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  background: rgba(0, 0, 0, 0.80);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+}
+
+#cui_fb_preview_overlay.open {
+  display: flex;
+}
+
+#cui_fb_preview_content {
+  position: relative;
+  background: rgba(20, 20, 20, 0.95);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 85vw;
+  max-height: 90vh;
+}
+
+#cui_fb_preview_close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+#cui_fb_preview_close:hover {
+  background: rgba(255, 80, 80, 0.5);
+}
+
+#cui_fb_preview_title {
+  color: rgba(255, 255, 255, 0.8);
+  font: 12px/1.2 sans-serif;
+  padding: 0 36px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.cui_fb_preview_media {
+  max-width: 80vw;
+  max-height: 75vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+video.cui_fb_preview_media {
+  background: #000;
+}
+
+/* ─── Move modal ─── */
+#cui_fb_move_overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000001;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+}
+
+#cui_fb_move_overlay.open {
+  display: flex;
+}
+
+#cui_fb_move_content {
+  background: rgba(24, 24, 24, 0.97);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  width: 480px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#cui_fb_move_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+#cui_fb_move_title {
+  color: #fff;
+  font: 600 13px/1.2 sans-serif;
+  opacity: 0.95;
+}
+
+#cui_fb_move_roots {
+  display: flex;
+  gap: 6px;
+}
+
+#cui_fb_move_pathbar {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 34px;
+}
+
+#cui_fb_move_list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 8px;
+  min-height: 120px;
+  max-height: 40vh;
+}
+
+.cui_fb_move_row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #fff;
+  font: 12px/1.2 sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cui_fb_move_row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cui_fb_move_empty {
+  padding: 16px;
+  color: rgba(255, 255, 255, 0.5);
+  font: 12px/1.2 sans-serif;
+  text-align: center;
+}
+
+#cui_fb_move_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  gap: 8px;
+}
+
+#cui_fb_move_dest {
+  color: rgba(255, 255, 255, 0.6);
+  font: 11px/1.2 sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+#cui_fb_move_actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cui_fb_move_primary {
+  border: 1px solid rgba(100, 180, 255, 0.3);
+  background: rgba(60, 130, 220, 0.5);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font: 12px/1.2 sans-serif;
+}
+
+.cui_fb_move_primary:hover {
+  background: rgba(70, 140, 230, 0.65);
+}
